@@ -1,0 +1,28 @@
+{
+  "students": [
+    {
+      "studentId": 3,
+      "course": "MCA",
+      "userId": 3,
+      "name": "RAHUL",
+      "email": "rahul@gmail.com",
+      "password": "Dsk123"
+    },
+    {
+      "studentId": 21,
+      "course": "MCA",
+      "userId": 21,
+      "name": "VIDVATH",
+      "email": "vidvath@gmail.com",
+      "password": "123456"
+    },
+    {
+      "studentId": 25,
+      "course": "MCA",
+      "userId": 25,
+      "name": "KAUSHIK",
+      "email": "kaushik@gmail.com",
+      "password": "123456"
+    }
+  ]
+}

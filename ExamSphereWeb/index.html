@@ -1,0 +1,1189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ExamSphere — Online Examination & Assessment System</title>
+    <meta name="description" content="ExamSphere is a next-generation online examination system with automated grading, real-time analytics, and role-based administration for academic institutions.">
+
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- FontAwesome 6 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- Toast Notifications Container -->
+    <div id="toast-container" aria-live="polite"></div>
+
+    <!-- Legacy message element for full backwards compatibility -->
+    <p id="message" style="display:none;"></p>
+
+    <!-- =========================================================
+         TOP NAVIGATION BAR
+         ========================================================= -->
+    <nav class="navbar" id="appNavbar">
+        <div class="nav-container">
+            <div class="nav-brand" id="navBrandLogo">
+                <div class="brand-logo-icon">
+                    <i class="fa-solid fa-graduation-cap"></i>
+                </div>
+                <div class="brand-text">
+                    <h1>ExamSphere</h1>
+                    <span>Online Examination System</span>
+                </div>
+            </div>
+
+            <!-- Public Navigation Links -->
+            <ul class="nav-links" id="publicNavLinks">
+                <li><a href="#features" class="nav-link-item">Features</a></li>
+                <li><a href="#workflow" class="nav-link-item">How It Works</a></li>
+                <li><a href="#about" class="nav-link-item">About System</a></li>
+            </ul>
+
+            <!-- Navigation Action Buttons -->
+            <div class="nav-actions" id="navActions">
+                <button type="button" class="btn btn-secondary" id="navLoginBtn">
+                    <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                </button>
+                <button type="button" class="btn btn-primary" id="navRegisterBtn">
+                    <i class="fa-solid fa-user-plus"></i> Get Started
+                </button>
+            </div>
+
+            <!-- Authenticated User Menu (Visible when logged in) -->
+            <div class="nav-actions" id="navUserMenu" style="display: none;">
+                <div class="user-chip">
+                    <div class="user-chip-avatar" id="navUserAvatar">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+                    <span id="navUserName">User</span>
+                </div>
+                <button type="button" class="btn btn-secondary btn-sm" id="navDashboardBtn">
+                    <i class="fa-solid fa-table-columns"></i> Dashboard
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="navLogoutBtn">
+                    <i class="fa-solid fa-arrow-right-from-bracket"></i> Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- =========================================================
+         SECTION 1: LANDING PAGE
+         ========================================================= -->
+    <main id="landingSection">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        MCA Academic Project · Secure Online Examination
+                    </div>
+
+                    <h2 class="hero-title">
+                        Next-Generation <span class="highlight">Online Examination</span> & Assessment Platform
+                    </h2>
+
+                    <p class="hero-subtitle">
+                        Experience seamless computer-based examinations, instant deterministic evaluation, real-time analytics, and secure administrative controls built with Java 17 and MySQL.
+                    </p>
+
+                    <div class="hero-cta">
+                        <button type="button" class="btn btn-primary btn-lg" id="heroStartBtn">
+                            <i class="fa-solid fa-user-graduate"></i> Start Examination
+                        </button>
+                        <button type="button" class="btn btn-secondary btn-lg" id="heroAdminBtn">
+                            <i class="fa-solid fa-shield-halved"></i> Administrator Portal
+                        </button>
+                    </div>
+
+                    <div class="hero-stats-row">
+                        <div class="hero-stat-item">
+                            <h4>100%</h4>
+                            <p>Automated Grading</p>
+                        </div>
+                        <div class="hero-stat-item">
+                            <h4>Real-Time</h4>
+                            <p>MySQL Integration</p>
+                        </div>
+                        <div class="hero-stat-item">
+                            <h4>Role-Based</h4>
+                            <p>Student & Admin Security</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Visual / Mockup Preview -->
+                <div class="hero-visual">
+                    <div class="hero-mockup-card">
+                        <div class="mockup-header">
+                            <div class="mockup-dots">
+                                <span class="mockup-dot"></span>
+                                <span class="mockup-dot"></span>
+                                <span class="mockup-dot"></span>
+                            </div>
+                            <span class="mockup-chip"><i class="fa-solid fa-circle-check"></i> System Online</span>
+                        </div>
+
+                        <div class="mockup-exam-preview">
+                            <h5>Java Programming Fundamentals</h5>
+                            <div class="mockup-exam-meta">
+                                <span><i class="fa-regular fa-clock"></i> 10 Mins</span>
+                                <span><i class="fa-solid fa-list-check"></i> 5 Questions</span>
+                                <span><i class="fa-solid fa-bullseye"></i> 60% Pass Score</span>
+                            </div>
+
+                            <div class="mockup-q-box">
+                                <p class="mockup-q-text">1. Which programming language is predominantly used for native Android development?</p>
+                                <div class="mockup-option selected">
+                                    <i class="fa-solid fa-circle-dot" style="color: var(--primary);"></i>
+                                    <span>Java / Kotlin</span>
+                                </div>
+                                <div class="mockup-option">
+                                    <i class="fa-regular fa-circle" style="color: var(--slate-400);"></i>
+                                    <span>HTML & CSS</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="floating-badge">
+                            <div class="floating-badge-icon">
+                                <i class="fa-solid fa-bolt"></i>
+                            </div>
+                            <div class="floating-badge-text">
+                                <strong>Instant Scoring Engine</strong>
+                                <small>Grade computed on submission</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Section -->
+        <section class="section-padding" id="features">
+            <div class="section-header">
+                <span class="section-eyebrow">Enterprise Features</span>
+                <h3 class="section-title">Engineered for Academic Excellence</h3>
+                <p class="section-description">
+                    ExamSphere combines intuitive user experiences with high-performance Java backend architecture.
+                </p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-laptop-code"></i>
+                    </div>
+                    <h3>Online Examinations</h3>
+                    <p>Live countdown timer, question palette navigation, and instant progress tracking during tests.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                    </div>
+                    <h3>Automatic Evaluation</h3>
+                    <p>Deterministic scoring engine that compares submitted answers against question keys instantly.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-chart-pie"></i>
+                    </div>
+                    <h3>Instant Results & Analytics</h3>
+                    <p>Instant pass/fail badges, percentage calculation, and comprehensive student score archives.</p>
+                </div>
+
+                <div class="feature-card">
+                    <div class="feature-icon-wrapper">
+                        <i class="fa-solid fa-sliders"></i>
+                    </div>
+                    <h3>Administrative Control</h3>
+                    <p>Dedicated portal to manage examinations, update questions, view student profiles, and audit results.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Workflow Section -->
+        <section class="section-padding workflow-section" id="workflow">
+            <div class="section-header">
+                <span class="section-eyebrow">Simple & Seamless</span>
+                <h3 class="section-title">How ExamSphere Works</h3>
+                <p class="section-description">
+                    Three simple steps from registration to verified examination completion.
+                </p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-number">1</div>
+                    <h4>Register & Select Exam</h4>
+                    <p>Create a verified student profile, sign in, and choose from available subject examinations.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">2</div>
+                    <h4>Take Timed Assessment</h4>
+                    <p>Answer multiple-choice questions with real-time timer assistance and smooth question navigation.</p>
+                </div>
+
+                <div class="step-card">
+                    <div class="step-number">3</div>
+                    <h4>Instant Score & History</h4>
+                    <p>Submit your assessment to receive immediate percentage, pass/fail status, and permanent records.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Academic Notice -->
+        <section class="section-padding" id="about" style="background: var(--slate-50);">
+            <div class="section-header" style="margin-bottom: 24px;">
+                <span class="section-eyebrow">Academic Project Information</span>
+                <h3 class="section-title">MCA Web Programming Project</h3>
+                <p class="section-description">
+                    ExamSphere is designed and developed using Java 17, Java HttpServer, MySQL 8 RDBMS, Gson serialization, and modern HTML5, CSS3, and JavaScript standards.
+                </p>
+            </div>
+        </section>
+    </main>
+
+    <!-- =========================================================
+         SECTION 2: AUTHENTICATION (LOGIN & REGISTRATION)
+         ========================================================= -->
+    <section class="auth-wrapper" id="authSection" style="display: none;">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-header-icon" id="authHeaderIcon">
+                    <i class="fa-solid fa-right-to-bracket"></i>
+                </div>
+                <h2 id="authCardTitle">Sign In to ExamSphere</h2>
+                <p id="authCardSubtitle">Select your role to access your portal</p>
+            </div>
+
+            <!-- Role Selector Pills -->
+            <div class="role-pills" id="authRolePills">
+                <button type="button" class="role-pill-btn active" id="roleStudentBtn">
+                    <i class="fa-solid fa-user-graduate"></i> Student
+                </button>
+                <button type="button" class="role-pill-btn" id="roleAdminBtn">
+                    <i class="fa-solid fa-shield-halved"></i> Administrator
+                </button>
+            </div>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label" for="loginEmail" id="loginEmailLabel">Email Address</label>
+                    <div class="input-container">
+                        <i class="fa-regular fa-envelope input-icon-left"></i>
+                        <input type="email" id="loginEmail" class="input-field" placeholder="student@example.com" autocomplete="email" required>
+                    </div>
+                    <p id="loginEmailError" class="field-error"></p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="loginPassword">Password</label>
+                    <div class="input-container">
+                        <i class="fa-solid fa-lock input-icon-left"></i>
+                        <input type="password" id="loginPassword" class="input-field" placeholder="Enter your password" autocomplete="current-password" required>
+                        <button type="button" class="password-toggle-btn" id="toggleLoginPasswordBtn" title="Show or hide password">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <p id="loginPasswordError" class="field-error"></p>
+                </div>
+
+                <button type="submit" id="loginSubmitBtn" class="btn btn-primary" style="width: 100%; padding: 13px;">
+                    <i class="fa-solid fa-right-to-bracket"></i> Sign In
+                </button>
+            </form>
+
+            <!-- REGISTRATION FORM -->
+            <form id="registerForm" style="display: none;">
+                <div class="form-group">
+                    <label class="form-label" for="regName">Full Name</label>
+                    <div class="input-container">
+                        <i class="fa-regular fa-user input-icon-left"></i>
+                        <input type="text" id="regName" class="input-field" placeholder="Enter your full name" required>
+                    </div>
+                    <p id="regNameError" class="field-error"></p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="regEmail">Email Address</label>
+                    <div class="input-container">
+                        <i class="fa-regular fa-envelope input-icon-left"></i>
+                        <input type="email" id="regEmail" class="input-field" placeholder="name@example.com" autocomplete="email" required>
+                    </div>
+                    <p id="regEmailError" class="field-error"></p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="regPassword">Password</label>
+                    <div class="input-container">
+                        <i class="fa-solid fa-lock input-icon-left"></i>
+                        <input type="password" id="regPassword" class="input-field" placeholder="Create a secure password" minlength="6" required>
+                        <button type="button" class="password-toggle-btn" id="toggleRegPasswordBtn" title="Show or hide password">
+                            <i class="fa-regular fa-eye"></i>
+                        </button>
+                    </div>
+                    <p id="regPasswordError" class="field-error"></p>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="regCourse">Enrolled Course</label>
+                    <div class="input-container">
+                        <i class="fa-solid fa-book-open input-icon-left"></i>
+                        <select id="regCourse" class="input-field" required>
+                            <option value="">Select your academic program</option>
+                            <option value="MCA">MCA (Master of Computer Applications)</option>
+                            <option value="BCA">BCA (Bachelor of Computer Applications)</option>
+                            <option value="Computer Science">B.Tech / M.Tech Computer Science</option>
+                            <option value="Information Technology">Information Technology</option>
+                            <option value="Data Science">Data Science</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <p id="regCourseError" class="field-error"></p>
+                </div>
+
+                <button type="submit" id="registerSubmitBtn" class="btn btn-primary" style="width: 100%; padding: 13px;">
+                    <i class="fa-solid fa-user-plus"></i> Create Student Account
+                </button>
+            </form>
+
+            <div class="auth-footer" id="authSwitchContainer">
+                <span id="authSwitchPrompt">Don't have an account?</span>
+                <button type="button" id="authSwitchBtn">Create Account</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legacy hidden wrappers for backward compatibility with older tests/scripts -->
+    <div id="registerSection" hidden></div>
+    <div id="loginSection" hidden></div>
+
+    <!-- =========================================================
+         SECTION 3: STUDENT DASHBOARD
+         ========================================================= -->
+    <section id="studentDashboardSection" class="dashboard-layout" style="display: none;">
+        <!-- Welcome Hero Banner -->
+        <div class="welcome-banner">
+            <div class="welcome-content">
+                <div class="welcome-meta-badge">
+                    <i class="fa-solid fa-user-graduate"></i>
+                    <span id="studentCourseBadge">MCA Student</span>
+                </div>
+                <h2 id="studentWelcomeHeading">Welcome back, Student!</h2>
+                <p>Select an available examination below to test your domain expertise. Your answers will be automatically evaluated upon submission.</p>
+            </div>
+            <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-secondary" id="btnStudentViewResults">
+                    <i class="fa-solid fa-clock-rotate-left"></i> My Results
+                </button>
+                <button type="button" class="btn btn-secondary" id="btnStudentViewProfile">
+                    <i class="fa-solid fa-id-badge"></i> My Profile
+                </button>
+            </div>
+        </div>
+
+        <!-- KPI Summary Cards -->
+        <div class="kpi-grid">
+            <div class="kpi-card">
+                <div class="kpi-icon-box kpi-icon-indigo">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+                <div class="kpi-details">
+                    <p>Available Exams</p>
+                    <h3 id="studentAvailableExamsCount">0</h3>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon-box kpi-icon-amber">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+                <div class="kpi-details">
+                    <p>Exams Attempted</p>
+                    <h3 id="studentAttemptedCount">0</h3>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon-box kpi-icon-emerald">
+                    <i class="fa-solid fa-circle-check"></i>
+                </div>
+                <div class="kpi-details">
+                    <p>Exams Passed</p>
+                    <h3 id="studentPassedCount">0</h3>
+                </div>
+            </div>
+
+            <div class="kpi-card">
+                <div class="kpi-icon-box kpi-icon-violet">
+                    <i class="fa-solid fa-percent"></i>
+                </div>
+                <div class="kpi-details">
+                    <p>Average Score</p>
+                    <h3 id="studentAvgScore">0%</h3>
+                </div>
+            </div>
+        </div>
+
+        <!-- Available Exams Section -->
+        <div class="exams-section-header">
+            <div>
+                <h3>Available Examinations</h3>
+                <p style="font-size: 13.5px; color: var(--slate-500);">Choose an assessment to begin your timed test</p>
+            </div>
+        </div>
+
+        <div class="exam-cards-grid" id="studentExamList">
+            <!-- Dynamically populated from /api/exams -->
+        </div>
+
+        <!-- Recent Submissions Section -->
+        <div class="admin-panel-card" style="margin-top: 32px;">
+            <div class="panel-header">
+                <div class="panel-header-title">
+                    <h3>My Recent Examination Submissions</h3>
+                    <p>Verified scores recorded in MySQL</p>
+                </div>
+            </div>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Examination Title</th>
+                            <th>Score</th>
+                            <th>Percentage</th>
+                            <th>Status</th>
+                            <th>Submitted On</th>
+                        </tr>
+                    </thead>
+                    <tbody id="studentResultsTableBody">
+                        <tr>
+                            <td colspan="5" style="text-align: center; color: var(--slate-400); padding: 24px;">No examination attempts found.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legacy hidden containers for backward compatibility -->
+    <div id="dashboardSection" hidden></div>
+    <div id="profileSection" hidden></div>
+    <div id="examSection" hidden></div>
+    <div id="resultsSection" hidden></div>
+
+    <!-- =========================================================
+         SECTION 4: SEPARATE ADMINISTRATOR DASHBOARD
+         ========================================================= -->
+    <section id="adminDashboardSection" style="display: none;">
+        <div class="admin-wrapper">
+            <!-- Sidebar -->
+            <aside class="admin-sidebar" id="adminSidebar">
+                <div>
+                    <div class="admin-sidebar-header">
+                        <div class="admin-brand">
+                            <div class="admin-brand-icon">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <div>
+                                <h2>ExamSphere</h2>
+                                <span>Administration</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <ul class="admin-menu">
+                        <li class="admin-menu-item">
+                            <button type="button" class="active" id="adminTabBtnOverview" data-tab="overview">
+                                <i class="fa-solid fa-chart-line"></i> Dashboard Overview
+                            </button>
+                        </li>
+                        <li class="admin-menu-item">
+                            <button type="button" id="adminTabBtnExams" data-tab="exams">
+                                <i class="fa-solid fa-file-pen"></i> Manage Exams
+                            </button>
+                        </li>
+                        <li class="admin-menu-item">
+                            <button type="button" id="adminTabBtnQuestions" data-tab="questions">
+                                <i class="fa-solid fa-circle-question"></i> Manage Questions
+                            </button>
+                        </li>
+                        <li class="admin-menu-item">
+                            <button type="button" id="adminTabBtnStudents" data-tab="students">
+                                <i class="fa-solid fa-users"></i> Registered Students
+                            </button>
+                        </li>
+                        <li class="admin-menu-item">
+                            <button type="button" id="adminTabBtnResults" data-tab="results">
+                                <i class="fa-solid fa-award"></i> Examination Results
+                            </button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="admin-sidebar-footer">
+                    <div class="admin-profile-chip">
+                        <div class="admin-avatar">
+                            <i class="fa-solid fa-user-shield"></i>
+                        </div>
+                        <div class="admin-info">
+                            <strong id="adminSidebarName">System Admin</strong>
+                            <small id="adminSidebarRole">Super Administrator</small>
+                        </div>
+                    </div>
+                    <button type="button" class="btn btn-secondary btn-sm" id="adminLogoutBtn" style="width: 100%; margin-top: 12px; background: rgba(255,255,255,0.06); color: #e2e8f0; border-color: rgba(255,255,255,0.12);">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> Sign Out
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Admin Content Area -->
+            <main class="admin-main">
+                <header class="admin-topbar">
+                    <div class="admin-topbar-title">
+                        <h2 id="adminViewTitle">Dashboard Overview</h2>
+                    </div>
+                    <div class="admin-topbar-actions">
+                        <span class="badge badge-success"><i class="fa-solid fa-database"></i> MySQL Connected</span>
+                        <div class="user-chip">
+                            <div class="user-chip-avatar" style="background: var(--navy-900);">
+                                <i class="fa-solid fa-shield-halved"></i>
+                            </div>
+                            <span id="adminTopBarName">Admin</span>
+                        </div>
+                    </div>
+                </header>
+
+                <div class="admin-content-body">
+                    <!-- TAB 1: OVERVIEW -->
+                    <div id="adminViewOverview" class="admin-tab-pane">
+                        <div class="kpi-grid">
+                            <div class="kpi-card">
+                                <div class="kpi-icon-box kpi-icon-indigo">
+                                    <i class="fa-solid fa-users"></i>
+                                </div>
+                                <div class="kpi-details">
+                                    <p>Total Registered Students</p>
+                                    <h3 id="adminStatStudents">0</h3>
+                                </div>
+                            </div>
+
+                            <div class="kpi-card">
+                                <div class="kpi-icon-box kpi-icon-amber">
+                                    <i class="fa-solid fa-file-lines"></i>
+                                </div>
+                                <div class="kpi-details">
+                                    <p>Active Examinations</p>
+                                    <h3 id="adminStatExams">0</h3>
+                                </div>
+                            </div>
+
+                            <div class="kpi-card">
+                                <div class="kpi-icon-box kpi-icon-violet">
+                                    <i class="fa-solid fa-circle-question"></i>
+                                </div>
+                                <div class="kpi-details">
+                                    <p>Question Bank Total</p>
+                                    <h3 id="adminStatQuestions">0</h3>
+                                </div>
+                            </div>
+
+                            <div class="kpi-card">
+                                <div class="kpi-icon-box kpi-icon-emerald">
+                                    <i class="fa-solid fa-circle-check"></i>
+                                </div>
+                                <div class="kpi-details">
+                                    <p>Total Submissions</p>
+                                    <h3 id="adminStatSubmissions">0</h3>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Action Shortcuts -->
+                        <div class="panel-header" style="margin-top: 10px;">
+                            <div class="panel-header-title">
+                                <h3>Quick Administrative Actions</h3>
+                                <p>Perform common platform management tasks</p>
+                            </div>
+                            <div style="display: flex; gap: 10px;">
+                                <button type="button" class="btn btn-primary" id="btnQuickAddExam">
+                                    <i class="fa-solid fa-plus"></i> Add New Exam
+                                </button>
+                                <button type="button" class="btn btn-secondary" id="btnQuickAddQuestion">
+                                    <i class="fa-solid fa-plus"></i> Add Question
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Recent Submissions Overview Table -->
+                        <div class="admin-panel-card" style="margin-top: 20px;">
+                            <div class="panel-header">
+                                <div class="panel-header-title">
+                                    <h3>System-Wide Submissions Audit</h3>
+                                    <p>Live examination records stored in MySQL database</p>
+                                </div>
+                                <button type="button" class="btn btn-secondary btn-sm" id="btnRefreshAdminOverview">
+                                    <i class="fa-solid fa-arrows-rotate"></i> Refresh
+                                </button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Student Name</th>
+                                            <th>Examination</th>
+                                            <th>Score</th>
+                                            <th>Percentage</th>
+                                            <th>Status</th>
+                                            <th>Submitted At</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminOverviewResultsBody">
+                                        <!-- Loaded dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: MANAGE EXAMS -->
+                    <div id="adminViewExams" class="admin-tab-pane" style="display: none;">
+                        <div class="admin-panel-card">
+                            <div class="panel-header">
+                                <div class="panel-header-title">
+                                    <h3>Configured Examinations</h3>
+                                    <p>Create, update, or remove online examinations in MySQL</p>
+                                </div>
+                                <button type="button" class="btn btn-primary" id="btnOpenCreateExamModal">
+                                    <i class="fa-solid fa-plus"></i> Create Examination
+                                </button>
+                            </div>
+
+                            <div class="table-filter-bar">
+                                <div class="search-input-box">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <input type="text" id="searchExamsInput" placeholder="Filter examinations by title or category...">
+                                </div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Exam ID</th>
+                                            <th>Title</th>
+                                            <th>Category / Course</th>
+                                            <th>Duration</th>
+                                            <th>Passing %</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminExamsTableBody">
+                                        <!-- Populated dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: MANAGE QUESTIONS -->
+                    <div id="adminViewQuestions" class="admin-tab-pane" style="display: none;">
+                        <div class="admin-panel-card">
+                            <div class="panel-header">
+                                <div class="panel-header-title">
+                                    <h3>Question Bank Management</h3>
+                                    <p>Configure multiple-choice questions, options, and correct answers</p>
+                                </div>
+                                <button type="button" class="btn btn-primary" id="btnOpenCreateQuestionModal">
+                                    <i class="fa-solid fa-plus"></i> Add New Question
+                                </button>
+                            </div>
+
+                            <div class="table-filter-bar">
+                                <div style="display: flex; align-items: center; gap: 10px; width: 100%; max-width: 480px;">
+                                    <label for="adminQuestionExamFilter" style="font-size: 13px; font-weight: 600; white-space: nowrap;">Filter By Exam:</label>
+                                    <select id="adminQuestionExamFilter" class="input-field" style="padding: 9px 12px;">
+                                        <!-- Populated dynamically -->
+                                    </select>
+                                </div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>QID</th>
+                                            <th>Question Statement</th>
+                                            <th>Options (A, B, C, D)</th>
+                                            <th>Correct Answer</th>
+                                            <th>Explanation</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminQuestionsTableBody">
+                                        <!-- Populated dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 4: MANAGE STUDENTS -->
+                    <div id="adminViewStudents" class="admin-tab-pane" style="display: none;">
+                        <div class="admin-panel-card">
+                            <div class="panel-header">
+                                <div class="panel-header-title">
+                                    <h3>Registered Students Directory</h3>
+                                    <p>View registered candidates synchronized with MySQL database</p>
+                                </div>
+                            </div>
+
+                            <div class="table-filter-bar">
+                                <div class="search-input-box">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <input type="text" id="searchStudentsInput" placeholder="Filter students by name, email, or course...">
+                                </div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Student ID</th>
+                                            <th>Student Name</th>
+                                            <th>Email Address</th>
+                                            <th>Course Program</th>
+                                            <th>Registered On</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminStudentsTableBody">
+                                        <!-- Populated dynamically without exposing passwords -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 5: EXAMINATION RESULTS -->
+                    <div id="adminViewResults" class="admin-tab-pane" style="display: none;">
+                        <div class="admin-panel-card">
+                            <div class="panel-header">
+                                <div class="panel-header-title">
+                                    <h3>System Examination Results</h3>
+                                    <p>Comprehensive record of all student submissions and score cards</p>
+                                </div>
+                            </div>
+
+                            <div class="table-filter-bar">
+                                <div class="search-input-box">
+                                    <i class="fa-solid fa-magnifying-glass"></i>
+                                    <input type="text" id="searchResultsInput" placeholder="Search by student name or examination title...">
+                                </div>
+                            </div>
+
+                            <div class="table-responsive">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Result ID</th>
+                                            <th>Student</th>
+                                            <th>Examination</th>
+                                            <th>Score</th>
+                                            <th>Percentage</th>
+                                            <th>Status</th>
+                                            <th>Submitted At</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminResultsTableBody">
+                                        <!-- Populated dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         SECTION 5: LIVE EXAMINATION EXPERIENCE
+         ========================================================= -->
+    <section id="liveExamSection" class="exam-viewport" style="display: none;">
+        <!-- Exam Live Header -->
+        <div class="exam-live-header">
+            <div class="exam-info-header">
+                <span class="badge badge-primary" id="examCategoryBadge">Online Examination</span>
+                <h2 id="activeExamTitle" style="margin-top: 6px;">Java Programming Fundamentals</h2>
+                <p id="examProgressText">Question 1 of 5</p>
+            </div>
+
+            <div class="timer-pill" id="examTimerBadge">
+                <i class="fa-regular fa-clock"></i>
+                <span id="examTimer">10:00</span>
+            </div>
+        </div>
+
+        <!-- Progress Track -->
+        <div class="exam-progress-container">
+            <div class="progress-labels">
+                <span>Assessment Progress</span>
+                <span id="examProgressPercentage">20%</span>
+            </div>
+            <div class="exam-progress-bar">
+                <div class="exam-progress-fill" id="examProgressBar" style="width: 20%;"></div>
+            </div>
+        </div>
+
+        <!-- Exam Main Grid (Question Box + Palette) -->
+        <div class="exam-main-grid">
+            <div class="question-main-box">
+                <div class="question-q-number" id="questionNumberLabel">Question 1</div>
+                <h3 class="question-text-title" id="questionText">Which programming language is predominantly used for native Android development?</h3>
+
+                <div class="options-stack" id="optionsStack">
+                    <!-- Populated dynamically -->
+                </div>
+
+                <div class="exam-navigation-row">
+                    <button type="button" class="btn btn-secondary" id="btnPrevQuestion">
+                        <i class="fa-solid fa-arrow-left"></i> Previous
+                    </button>
+                    <div style="display: flex; gap: 12px;">
+                        <button type="button" class="btn btn-primary" id="btnNextQuestion">
+                            Next Question <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                        <button type="button" class="btn btn-success" id="btnSubmitExamModal" style="background: var(--success); color: white; display: none;">
+                            <i class="fa-solid fa-circle-check"></i> Submit Examination
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Question Palette Sidebar -->
+            <div class="question-palette-card">
+                <h4><i class="fa-solid fa-grip"></i> Question Palette</h4>
+                <div class="palette-grid" id="questionPaletteGrid">
+                    <!-- Numbers 1, 2, 3... -->
+                </div>
+
+                <div class="palette-legend">
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background: var(--primary);"></span>
+                        <span>Answered</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background: var(--slate-200); border: 1px solid var(--slate-400);"></span>
+                        <span>Unanswered</span>
+                    </div>
+                    <div class="legend-item">
+                        <span class="legend-dot" style="background: var(--surface); border: 2px solid var(--primary);"></span>
+                        <span>Current</span>
+                    </div>
+                </div>
+
+                <button type="button" class="btn btn-danger btn-sm" id="btnQuickSubmitExam" style="width: 100%; margin-top: 24px;">
+                    <i class="fa-solid fa-check-double"></i> Submit Exam
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Legacy question section container -->
+    <div id="questionSection" hidden></div>
+
+    <!-- =========================================================
+         SECTION 6: EXAMINATION RESULT VIEW
+         ========================================================= -->
+    <section id="resultSectionView" class="results-viewport" style="display: none;">
+        <div class="result-card-main">
+            <div class="result-badge-icon" id="resultStatusBadgeIcon">
+                <i class="fa-solid fa-award"></i>
+            </div>
+
+            <span class="badge" id="resultBadgePill">Passed</span>
+            <h2 class="result-status-title" id="resultStatusTitle">Assessment Completed Successfully!</h2>
+            <p class="result-score-desc" id="resultStatusDesc">Your answers have been evaluated and recorded securely in MySQL.</p>
+
+            <div class="result-score-large" id="resultScoreLarge">
+                4 / 5
+            </div>
+            <p style="font-weight: 700; color: var(--slate-500); margin-bottom: 30px;">
+                Percentage: <span id="resultPercentageText" style="color: var(--primary);">80.00%</span>
+            </p>
+
+            <!-- Detailed Summary Grid -->
+            <div class="result-summary-grid">
+                <div class="summary-tile">
+                    <span>Student Name</span>
+                    <strong id="resultStudentName">-</strong>
+                </div>
+                <div class="summary-tile">
+                    <span>Examination</span>
+                    <strong id="resultExamTitle">-</strong>
+                </div>
+                <div class="summary-tile">
+                    <span>Questions Attempted</span>
+                    <strong id="resultQuestionsAttempted">-</strong>
+                </div>
+                <div class="summary-tile">
+                    <span>Final Grade</span>
+                    <strong id="resultStatusText">-</strong>
+                </div>
+                <div class="summary-tile" style="grid-column: 1 / -1;">
+                    <span>Submission Timestamp</span>
+                    <strong id="resultSubmittedAt">-</strong>
+                </div>
+            </div>
+
+            <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+                <button type="button" class="btn btn-primary btn-lg" id="btnResultBackDashboard">
+                    <i class="fa-solid fa-house"></i> Return to Dashboard
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =========================================================
+         MODALS (CRUD & CONFIRMATIONS)
+         ========================================================= -->
+
+    <!-- CREATE / EDIT EXAMINATION MODAL -->
+    <div class="modal-backdrop" id="examModalBackdrop">
+        <div class="modal-dialog">
+            <div class="modal-header">
+                <h3 id="examModalTitle"><i class="fa-solid fa-file-circle-plus"></i> Create Examination</h3>
+                <button type="button" class="modal-close-btn" id="closeExamModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="examForm">
+                <div class="modal-body">
+                    <input type="hidden" id="modalExamEditId" value="">
+
+                    <div class="form-group">
+                        <label class="form-label" for="modalExamTitle">Examination Title *</label>
+                        <input type="text" id="modalExamTitle" class="input-field" placeholder="e.g. Advanced Database Systems" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="modalExamCategory">Category / Academic Course *</label>
+                        <input type="text" id="modalExamCategory" class="input-field" placeholder="e.g. Computer Science, MCA" required>
+                    </div>
+
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+                        <div class="form-group">
+                            <label class="form-label" for="modalExamDuration">Duration (Minutes) *</label>
+                            <input type="number" id="modalExamDuration" class="input-field" min="1" max="180" value="15" required>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="modalExamPassingScore">Passing Score (%) *</label>
+                            <input type="number" id="modalExamPassingScore" class="input-field" min="1" max="100" value="60" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="modalExamDescription">Syllabus / Description</label>
+                        <textarea id="modalExamDescription" class="input-field" rows="3" placeholder="Overview of topics and skills tested in this examination..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelExamModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveExamBtn">
+                        <i class="fa-solid fa-save"></i> Save Examination
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CREATE / EDIT QUESTION MODAL -->
+    <div class="modal-backdrop" id="questionModalBackdrop">
+        <div class="modal-dialog" style="max-width: 640px;">
+            <div class="modal-header">
+                <h3 id="questionModalTitle"><i class="fa-solid fa-circle-question"></i> Add Question</h3>
+                <button type="button" class="modal-close-btn" id="closeQuestionModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="questionForm">
+                <div class="modal-body">
+                    <input type="hidden" id="modalQuestionEditId" value="">
+
+                    <div class="form-group">
+                        <label class="form-label" for="modalQuestionExamSelect">Target Examination *</label>
+                        <select id="modalQuestionExamSelect" class="input-field" required>
+                            <!-- Populated dynamically -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="modalQuestionText">Question Statement *</label>
+                        <textarea id="modalQuestionText" class="input-field" rows="3" placeholder="Enter clear, concise question statement..." required></textarea>
+                    </div>
+
+                    <label class="form-label" style="margin-top: 14px;">Answer Options (Select correct option radio) *</label>
+
+                    <div style="display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px;">
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <input type="radio" name="modalCorrectRadio" value="0" checked id="correctRadio0">
+                            <label for="correctRadio0" style="font-weight: 700; font-size: 13px; width: 24px;">A:</label>
+                            <input type="text" id="modalOptionA" class="input-field" placeholder="Option A text" required>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <input type="radio" name="modalCorrectRadio" value="1" id="correctRadio1">
+                            <label for="correctRadio1" style="font-weight: 700; font-size: 13px; width: 24px;">B:</label>
+                            <input type="text" id="modalOptionB" class="input-field" placeholder="Option B text" required>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <input type="radio" name="modalCorrectRadio" value="2" id="correctRadio2">
+                            <label for="correctRadio2" style="font-weight: 700; font-size: 13px; width: 24px;">C:</label>
+                            <input type="text" id="modalOptionC" class="input-field" placeholder="Option C text" required>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 10px;">
+                            <input type="radio" name="modalCorrectRadio" value="3" id="correctRadio3">
+                            <label for="correctRadio3" style="font-weight: 700; font-size: 13px; width: 24px;">D:</label>
+                            <input type="text" id="modalOptionD" class="input-field" placeholder="Option D text" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="modalQuestionExplanation">Solution Explanation / Justification</label>
+                        <textarea id="modalQuestionExplanation" class="input-field" rows="2" placeholder="Explain why the marked answer is correct..."></textarea>
+                    </div>
+                </div>
+
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" id="cancelQuestionModalBtn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="saveQuestionBtn">
+                        <i class="fa-solid fa-save"></i> Save Question
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- STUDENT PROFILE MODAL -->
+    <div class="modal-backdrop" id="profileModalBackdrop">
+        <div class="modal-dialog" style="max-width: 480px;">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-id-card"></i> Student Profile</h3>
+                <button type="button" class="modal-close-btn" id="closeProfileModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" style="text-align: center;">
+                <div class="user-chip-avatar" style="width: 64px; height: 64px; font-size: 28px; margin: 0 auto 16px;">
+                    <i class="fa-solid fa-user-graduate"></i>
+                </div>
+                <h3 id="modalProfileName" style="font-size: 20px; font-weight: 800; color: var(--navy-900);">-</h3>
+                <p id="modalProfileRole" style="font-size: 13px; color: var(--slate-500); margin-bottom: 20px;">Enrolled Student</p>
+
+                <div class="result-summary-grid" style="grid-template-columns: 1fr; margin-bottom: 0;">
+                    <div class="summary-tile">
+                        <span>Student Identification Number</span>
+                        <strong id="modalProfileId">-</strong>
+                    </div>
+                    <div class="summary-tile">
+                        <span>Registered Email</span>
+                        <strong id="modalProfileEmail">-</strong>
+                    </div>
+                    <div class="summary-tile">
+                        <span>Academic Program / Course</span>
+                        <strong id="modalProfileCourse">-</strong>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="closeProfileModalBtnBottom">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIRM SUBMISSION MODAL -->
+    <div class="modal-backdrop" id="confirmSubmitModalBackdrop">
+        <div class="modal-dialog" style="max-width: 460px;">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-circle-question" style="color: var(--warning);"></i> Confirm Submission</h3>
+                <button type="button" class="modal-close-btn" id="closeConfirmSubmitModalBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p style="font-size: 15px; color: var(--navy-800); margin-bottom: 12px;">
+                    Are you sure you want to finish and submit your examination?
+                </p>
+                <div style="background: var(--slate-100); border-radius: var(--radius-md); padding: 14px 18px; margin-bottom: 14px;">
+                    <p style="font-size: 13.5px; color: var(--navy-700);" id="confirmAnsweredSummary">
+                        You have answered <strong>0</strong> of <strong>0</strong> questions.
+                    </p>
+                </div>
+                <p style="font-size: 12.5px; color: var(--slate-500);">
+                    Once submitted, your answers will be graded immediately and cannot be modified.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelConfirmSubmitBtn">Continue Exam</button>
+                <button type="button" class="btn btn-success" id="executeSubmitExamBtn" style="background: var(--success); color: white;">
+                    <i class="fa-solid fa-check"></i> Submit Assessment
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONFIRM DELETE MODAL -->
+    <div class="modal-backdrop" id="confirmDeleteModalBackdrop">
+        <div class="modal-dialog" style="max-width: 440px;">
+            <div class="modal-header">
+                <h3 style="color: var(--danger);"><i class="fa-solid fa-triangle-exclamation"></i> Confirm Delete</h3>
+                <button type="button" class="modal-close-btn" id="closeConfirmDeleteBtn"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <div class="modal-body">
+                <p id="confirmDeleteMessage" style="font-size: 14.5px; color: var(--navy-800);">
+                    Are you sure you want to delete this record? This action cannot be undone.
+                </p>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" id="cancelDeleteBtn">Cancel</button>
+                <button type="button" class="btn btn-danger" id="executeDeleteBtn">
+                    <i class="fa-solid fa-trash-can"></i> Delete Permanently
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         FOOTER
+         ========================================================= -->
+    <footer class="app-footer">
+        <div class="footer-container">
+            <div class="footer-brand">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span>ExamSphere</span>
+            </div>
+            <div class="footer-info">
+                <p>© 2026 ExamSphere — Online Examination System · MCA Web Programming</p>
+            </div>
+            <div style="font-size: 12px; color: #64748b;">
+                Java 17 · MySQL 8 · Gson · HTML5 · CSS3 · ES6 JavaScript
+            </div>
+        </div>
+    </footer>
+
+    <!-- Main Logic Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>

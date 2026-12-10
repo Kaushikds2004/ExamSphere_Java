@@ -1,0 +1,58 @@
+{
+  "examName": "Java Programming",
+  "subject": "Java",
+  "totalQuestions": 5,
+  "totalMarks": 5,
+  "questions": [
+    {
+      "question": "Which language is used for Android development?",
+      "options": [
+        "Java",
+        "HTML",
+        "SQL",
+        "CSS"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Which of the following is a database?",
+      "options": [
+        "HTML",
+        "MySQL",
+        "CSS",
+        "Java"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "What does OOP stand for?",
+      "options": [
+        "Object Oriented Programming",
+        "Online Operating Program",
+        "Open Office Programming",
+        "Object Online Process"
+      ],
+      "correctAnswer": 1
+    },
+    {
+      "question": "Which keyword is used to create a class in Java?",
+      "options": [
+        "function",
+        "class",
+        "define",
+        "object"
+      ],
+      "correctAnswer": 2
+    },
+    {
+      "question": "Which symbol is used to end a Java statement?",
+      "options": [
+        ":",
+        ".",
+        ";",
+        ","
+      ],
+      "correctAnswer": 3
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "results": [
+    {
+      "studentId": 1001,
+      "examId": 1,
+      "score": 5,
+      "totalMarks": 5,
+      "status": "PASS"
+    },
+    {
+      "studentId": 1001,
+      "examId": 1,
+      "score": 3,
+      "totalMarks": 5,
+      "status": "PASS"
+    },
+    {
+      "studentId": 1001,
+      "examId": 1,
+      "score": 5,
+      "totalMarks": 5,
+      "status": "PASS"
+    }
+  ]
+}
